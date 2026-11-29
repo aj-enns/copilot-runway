@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "runId": "46256967022",
+  "baseSha": "10903a6c114e6c7928495b5b0a0f45c183eeb634",
+  "decisions": [
+    {
+      "id": "cloud-sandboxes",
+      "outcome": "review",
+      "reason": "Weekly reassessment. The source URL now serves a combined local and cloud sandboxing overview (hash changed from c184ff4e... to 619851bd...). It still describes cloud sandboxing as a remote, isolated Linux session billed by usage. It states no release stage, admin policy, audit, or retention facts. All gates stay unknown; human dates are not renewed.",
+      "citations": [
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes",
+          "sha256": "619851bdb473811c37bfc79a80998dc0a56762c8d15b06d86a83e83c9dc187c8",
+          "quote": "Run an entire Copilot session remotely, inside a fully isolated, ephemeral Linux environment hosted by GitHub."
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes",
+          "sha256": "619851bdb473811c37bfc79a80998dc0a56762c8d15b06d86a83e83c9dc187c8",
+          "quote": "Local sandboxing is turned off by default."
+        }
+      ],
+      "findings": [
+        {
+          "gate": "eligibility",
+          "status": "unknown",
+          "reason": "The fetched page covers local and cloud sandboxing together. It states no release stage, account eligibility, or enablement path for cloud sandboxes.",
+          "next": "Re-fetch the dedicated cloud sandbox pages; confirm stage and eligibility."
+        },
+        {
+          "gate": "admin-control",
+          "status": "unknown",
+          "reason": "No cloud-sandbox policy, disable control, or bypass-prevention evidence was fetched in this run.",
+          "next": "Fetch the enterprise policy source and run a negative enforcement test."
+        },
+        {
+          "gate": "identity",
+          "status": "unknown",
+          "reason": "No identity flow, token scope, or credential handling for cloud sessions was assessed from this page.",
+          "next": "Review cloud identity and repository access; test an out-of-scope request."
+        },
+        {
+          "gate": "data",
+          "status": "unknown",
+          "reason": "No retention, snapshot, deletion, or residency facts for cloud sessions were fetched in this run.",
+          "next": "Obtain data-flow, retention, and deletion evidence for cloud sessions."
+        },
+        {
+          "gate": "human-approval",
+          "status": "unknown",
+          "reason": "Isolation is not approval for high-impact actions. No approval or stop-control evidence was fetched.",
+          "next": "Define approval boundaries and run a prompt-injection test."
+        },
+        {
+          "gate": "audit",
+          "status": "unknown",
+          "reason": "No audit-log, trace, or export evidence for cloud sessions was fetched in this run.",
+          "next": "Reconstruct a synthetic remote run and identify audit gaps."
+        },
+        {
+          "gate": "cost",
+          "status": "unknown",
+          "reason": "The page says cloud sandboxing is billed based on usage. Prices were not re-verified here; billing page content is not cited in this proposal.",
+          "next": "Re-verify current prices on the billing page and set an approved budget."
+        },
+        {
+          "gate": "network",
+          "status": "unknown",
+          "reason": "No cloud egress or allowlist evidence was fetched in this run.",
+          "next": "Validate allowed and denied destinations inside a real cloud session."
+        },
+        {
+          "gate": "operations",
+          "status": "unknown",
+          "reason": "Support expectations, preview limits, and the incident owner are not established by the fetched page.",
+          "next": "Record preview risk acceptance, support route, and a rehearsed fallback."
+        },
+        {
+          "gate": "rollback",
+          "status": "unknown",
+          "reason": "Remote stop and snapshot cleanup are not evidenced by the fetched page.",
+          "next": "Confirm remote cleanup steps and verify them after a rehearsal."
+        }
+      ]
+    }
+  ]
+}
