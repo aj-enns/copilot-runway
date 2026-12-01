@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "runId": "46636779607",
+  "baseSha": "10903a6c114e6c7928495b5b0a0f45c183eeb634",
+  "decisions": [
+    {
+      "id": "cloud-sandboxes",
+      "outcome": "review",
+      "reason": "Source hash changed since the 2026-11-03 review. The page is now titled \"About local sandboxing\" and covers cloud sandboxing only as a summary. It still describes cloud sandboxes as usage-billed and isolated, but states no lifecycle stage. Public preview is not re-confirmed. No human date, lifecycle, or gate is renewed.",
+      "citations": [
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes",
+          "sha256": "619851bdb473811c37bfc79a80998dc0a56762c8d15b06d86a83e83c9dc187c8",
+          "quote": "Cloud sandboxing : Run an entire Copilot session remotely, inside a fully isolated, ephemeral Linux environment hosted by GitHub."
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes",
+          "sha256": "619851bdb473811c37bfc79a80998dc0a56762c8d15b06d86a83e83c9dc187c8",
+          "quote": "Cloud sandboxing is billed based on usage."
+        }
+      ],
+      "findings": [
+        {
+          "gate": "eligibility",
+          "status": "unknown",
+          "reason": "Fetched page gives no release stage, platform, or account eligibility for cloud sandboxes. It defers to a separate cloud sandbox article.",
+          "next": "Fetch the dedicated cloud sandbox article and confirm stage, client version, and eligibility."
+        },
+        {
+          "gate": "admin-control",
+          "status": "unknown",
+          "reason": "Page covers local sandbox managed settings only. No enforceable cloud sandbox policy or bypass control is shown.",
+          "next": "Find the official cloud sandbox policy source and run a negative enforcement test."
+        },
+        {
+          "gate": "identity",
+          "status": "unknown",
+          "reason": "Page does not describe identity flow, scopes, or credential handling for cloud sandbox sessions.",
+          "next": "Document identity, token scopes, and revocation from official cloud sandbox sources."
+        },
+        {
+          "gate": "data",
+          "status": "unknown",
+          "reason": "Page says the environment is ephemeral. It gives no retention, snapshot, or residency evidence for cloud sandbox data.",
+          "next": "Review data-flow, snapshot retention, and deletion evidence."
+        },
+        {
+          "gate": "human-approval",
+          "status": "unknown",
+          "reason": "No cloud sandbox approval or confirmation behavior is documented on the fetched page.",
+          "next": "Verify approval prompts and human review points in a permitted pilot."
+        },
+        {
+          "gate": "audit",
+          "status": "unknown",
+          "reason": "No audit log or session attribution evidence for cloud sandboxes appears in the fetched page.",
+          "next": "Identify audit events for cloud sandbox sessions and test them."
+        },
+        {
+          "gate": "cost",
+          "status": "unknown",
+          "reason": "Page states cloud sandboxing is billed based on usage. No rates, budgets, or measured spend are given here.",
+          "next": "Use the billing source to assess compute and snapshot cost; measure with a budget."
+        },
+        {
+          "gate": "network",
+          "status": "unknown",
+          "reason": "Network controls on the fetched page apply to local sandboxes. Cloud sandbox egress controls are not shown.",
+          "next": "Confirm cloud sandbox egress and firewall controls from official sources."
+        },
+        {
+          "gate": "operations",
+          "status": "unknown",
+          "reason": "No support, quota, or failure-handling guidance for cloud sandboxes is in the fetched page.",
+          "next": "Define owners, quotas, and incident handling after the dedicated article is reviewed."
+        },
+        {
+          "gate": "rollback",
+          "status": "unknown",
+          "reason": "No disable, session cleanup, or snapshot removal steps are documented on the fetched page.",
+          "next": "Document and test remote session and snapshot cleanup separately."
+        }
+      ]
+    }
+  ]
+}
