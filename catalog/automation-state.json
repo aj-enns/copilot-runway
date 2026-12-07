@@ -1,34 +1,173 @@
 {
   "schemaVersion": 1,
-  "signals": {},
+  "signals": {
+    "0e375f073b17fe04": {
+      "revision": "d70e6eb8f61de52f6e6e3d048e8f26e3ed73a4fe6376d717ca5ec67a0f33167d",
+      "outcome": "pending",
+      "reason": "Material governance change (2026-10-22 changelog: global default policy for GA Copilot features, rollout through October 26). Needs a human-reviewed record. The only supported recipe, classify-required-booleans, does not exercise the real tenant policy. Admin-UI behavior, eligibility, exceptions and audit evidence are not in the fetched document. Retry once the default-availability docs are fetched.",
+      "attemptedOn": "2026-10-23",
+      "runId": "39946541228"
+    },
+    "0b0f6a529f6c1387": {
+      "revision": "e71e66be57f98b6dc49577814301b24121a12c42bc8d76834152e2bdc02ee49a",
+      "outcome": "pending",
+      "reason": "Possible lifecycle signal, but not enough evidence. The 1.0.104-0 pre-release note says Assisted Permissions no longer need experimental mode. It gives no stage (GA/preview), plan or policy scope, or admin controls. No existing catalog record covers it. The classify-required-booleans recipe cannot exercise real permission behavior. Retry when official docs or a stable release describe it.",
+      "attemptedOn": "2026-10-24",
+      "runId": "40089920279"
+    },
+    "074b04407169f2f6": {
+      "revision": "6dd9909e5f9928a19d96471f4c0c37dd2b807d7cd7088f1207593be97f393e8e",
+      "outcome": "excluded",
+      "reason": "Routine gh-aw v0.93.5 patch release (2026-10-25) focused on linters, diagnostics, and dependency pins. No new capability, lifecycle change, billing, or retirement. The safe-output network-credential change is noted for a later gh-aw reassessment, but the notes give no lifecycle or policy detail.",
+      "attemptedOn": "2026-11-05",
+      "runId": "42018514685",
+      "assessedOn": "2026-11-05"
+    }
+  },
   "reviews": {
     "agentic-workflows": {
-      "assessedOn": "2026-10-18",
+      "assessedOn": "2026-11-08",
       "sourceHashes": [
         {
           "url": "https://github.blog/changelog/2026-02-13-github-agentic-workflows-are-now-in-technical-preview/",
-          "sha256": "f18f2b589ff15a4405cf8dfc4a2aabaef9cb78a5c860eec3929060d59891769e"
+          "sha256": "ac6754b03d1e5169dc51fefdaeb47bbbaf95b9981ced3a6826dda26850625891"
+        },
+        {
+          "url": "https://github.blog/changelog/2026-02-13-github-agentic-workflows-are-now-in-technical-preview/",
+          "sha256": "ac6754b03d1e5169dc51fefdaeb47bbbaf95b9981ced3a6826dda26850625891"
+        },
+        {
+          "url": "https://github.github.io/gh-aw/setup/quick-start/",
+          "sha256": "8486f8a8bccfb58d29c6b64b3a10a710946dd405e378d5f49e9e82b11150ece9"
         }
       ],
-      "revision": "4d389991040e8a4a39b01ac3b0830735033f7f5b5cc0496f22b0a3eea2db1698",
+      "revision": "242b773cfef9038f782122207505b0219c986f3276970f03718f964f1be15679",
       "outcome": "review",
-      "reason": "Weekly reassessment. The 2026-02-13 changelog says technical preview. No newer lifecycle change is in the fetched evidence. Every gate stays unknown; this does not renew human dates.",
-      "attemptedOn": "2026-10-18",
-      "runId": "39170904897"
+      "reason": "Weekly reassessment of GitHub Actions Agentic Workflows (not session SDK Dynamic Workflows). The 2026-02-13 changelog still states technical preview; the content hash changed since the 2026-11-01 review, but the fetched text shows no newer lifecycle, billing, or policy change. No tenant policy or audit evidence was fetched, so every gate stays unknown. Human dates are not renewed.",
+      "attemptedOn": "2026-11-08",
+      "runId": "42475468648"
     },
     "autopilot": {
-      "assessedOn": "2026-10-19",
+      "assessedOn": "2026-11-09",
       "sourceHashes": [
         {
           "url": "https://github.com/github/copilot-cli/blob/76c3172eb38f5e7537b90b9800a7023d81156438/README.md",
-          "sha256": "661149adc3a90aa03d1e48c56def2bde6ae0a88e3f5377e1abb70b3b5b915dda"
+          "sha256": "4887b83c7a70f6991058dcea10b6c96462b3cb667dc6cf2218e41670ed8195fb"
+        },
+        {
+          "url": "https://github.com/github/copilot-cli/blob/76c3172eb38f5e7537b90b9800a7023d81156438/README.md",
+          "sha256": "4887b83c7a70f6991058dcea10b6c96462b3cb667dc6cf2218e41670ed8195fb"
         }
       ],
-      "revision": "fabdc93cddc7ff74cbd98af0b10e905176deb7b4a9fdde6e767f631821495072",
+      "revision": "e052f9d99d8e9160c10783ad6464297b74b7790fceb55e5521333f48e2348842",
       "outcome": "review",
-      "reason": "Weekly reassessment. The pinned CLI README still lists Autopilot under Experimental Features. No lifecycle change is shown. Gates stay unknown; human dates are not renewed.",
-      "attemptedOn": "2026-10-19",
-      "runId": "39193804483"
+      "reason": "Weekly reassessment of Autopilot (Copilot CLI). README hash changed again, but it still lists Autopilot under experimental features and shows no stage change. No GA/preview, policy, audit, or billing-control source was fetched. All gates stay unknown; human dates are not renewed.",
+      "attemptedOn": "2026-11-09",
+      "runId": "42608552002"
+    },
+    "cloud-sandboxes": {
+      "assessedOn": "2026-11-03",
+      "sourceHashes": [
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes",
+          "sha256": "c184ff4e7edfa9fbd6c7356389c3a88a31ff8cc67c4d94d8cb85b6984c32b56f"
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes",
+          "sha256": "c184ff4e7edfa9fbd6c7356389c3a88a31ff8cc67c4d94d8cb85b6984c32b56f"
+        },
+        {
+          "url": "https://docs.github.com/en/billing/concepts/product-billing/cloud-and-local-sandboxes",
+          "sha256": "42227550d555765a5df9c2100edc6acdc76e2f13c84af0eaa74840c90f780877"
+        }
+      ],
+      "revision": "a61d552343ab552b11667924bb367cbe6a390e63c3ff0b44e46b034fa00e30df",
+      "outcome": "review",
+      "reason": "Weekly reassessment. Fetched docs still describe cloud sandboxes as separate from local sandboxing and usage-billed, with snapshot storage metered. They do not state a lifecycle stage, so the public-preview label is not re-confirmed here. No human date or gate is renewed.",
+      "attemptedOn": "2026-11-03",
+      "runId": "41626958877"
+    },
+    "computer-use": {
+      "assessedOn": "2026-11-04",
+      "sourceHashes": [
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/agents/computer-use",
+          "sha256": "e92e3a42ed80fccc030e87fabd4b3eb5c5972f43e48ab7d49cee08ad9022f71f"
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/agents/computer-use",
+          "sha256": "e92e3a42ed80fccc030e87fabd4b3eb5c5972f43e48ab7d49cee08ad9022f71f"
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/agents/computer-use",
+          "sha256": "e92e3a42ed80fccc030e87fabd4b3eb5c5972f43e48ab7d49cee08ad9022f71f"
+        }
+      ],
+      "revision": "8f6a3232446d12ee836e7f806fb636d619b397faac2e614386994090bc5072e7",
+      "outcome": "review",
+      "reason": "Weekly reassessment. The concept doc (fetched 2026-11-04, new hash) still says public preview, with CLI and app on macOS and Windows. It is disabled by default and admins can disable it via managed settings. No lifecycle change shown. Tenant evidence is absent, so all gates stay unknown. Human dates are not renewed.",
+      "attemptedOn": "2026-11-04",
+      "runId": "41820443442"
+    },
+    "copilot-memory": {
+      "assessedOn": "2026-11-06",
+      "sourceHashes": [
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/agents/copilot-memory",
+          "sha256": "b6695ee1aaeefc74d4a9ba205d87664a5a1a253139b4ef9505d35b95b685ec63"
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/agents/copilot-memory",
+          "sha256": "b6695ee1aaeefc74d4a9ba205d87664a5a1a253139b4ef9505d35b95b685ec63"
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/agents/copilot-memory",
+          "sha256": "b6695ee1aaeefc74d4a9ba205d87664a5a1a253139b4ef9505d35b95b685ec63"
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/agents/copilot-memory",
+          "sha256": "b6695ee1aaeefc74d4a9ba205d87664a5a1a253139b4ef9505d35b95b685ec63"
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/agents/copilot-memory",
+          "sha256": "b6695ee1aaeefc74d4a9ba205d87664a5a1a253139b4ef9505d35b95b685ec63"
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/agents/copilot-memory",
+          "sha256": "b6695ee1aaeefc74d4a9ba205d87664a5a1a253139b4ef9505d35b95b685ec63"
+        }
+      ],
+      "revision": "ef46af0403a1e45d001a31f2783425b9ddf070faff604183b3ee69e874507d52",
+      "outcome": "review",
+      "reason": "The source hash changed. Retention now reads 90 days by default (7–180 configurable for repository facts); the curated record says 28 days. The page states no release stage, so the public-preview label is unconfirmed.",
+      "attemptedOn": "2026-11-06",
+      "runId": "42209777891"
+    },
+    "dynamic-workflows": {
+      "assessedOn": "2026-11-07",
+      "sourceHashes": [
+        {
+          "url": "https://github.com/github/copilot-sdk/blob/ad20f9f4319d48000b895c9c4180242c2232e1ab/nodejs/docs/workflows.md",
+          "sha256": "4a21f4fadd4cf009cb52e58b14b4e4281fdce0d0bd17966dc6d65ecdcf697ef2"
+        },
+        {
+          "url": "https://github.com/github/copilot-sdk/blob/ad20f9f4319d48000b895c9c4180242c2232e1ab/nodejs/docs/workflows.md",
+          "sha256": "4a21f4fadd4cf009cb52e58b14b4e4281fdce0d0bd17966dc6d65ecdcf697ef2"
+        },
+        {
+          "url": "https://github.com/github/copilot-sdk/blob/ad20f9f4319d48000b895c9c4180242c2232e1ab/nodejs/docs/workflows.md",
+          "sha256": "4a21f4fadd4cf009cb52e58b14b4e4281fdce0d0bd17966dc6d65ecdcf697ef2"
+        },
+        {
+          "url": "https://github.com/github/copilot-sdk/blob/ad20f9f4319d48000b895c9c4180242c2232e1ab/nodejs/docs/workflows.md",
+          "sha256": "4a21f4fadd4cf009cb52e58b14b4e4281fdce0d0bd17966dc6d65ecdcf697ef2"
+        }
+      ],
+      "revision": "bff2d7784db65046964e2cae89e718215bce265cf4c5d1b0d15a24890637dc37",
+      "outcome": "review",
+      "reason": "Weekly reassessment of the session SDK Dynamic Workflows doc (fetched 2026-11-07). The source hash changed since 2026-10-31. It still says the API is experimental and execution needs eligible credentials. Cost limits are soft. No human date or gate is renewed. This is not GitHub Agentic Workflows (Actions).",
+      "attemptedOn": "2026-11-07",
+      "runId": "42367877904"
     }
   }
 }

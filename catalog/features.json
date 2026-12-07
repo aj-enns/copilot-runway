@@ -223,6 +223,88 @@
         "prompt": "Use Computer Use to interact with the native text editor containing support-brief.txt. Inspect the document first. Change only 'Status: Draft' to 'Status: Ready for pilot' and 'Next step: Unassigned' to 'Next step: Validate policy in test tenant.' Save only this synthetic document to its existing path. Do not access other apps, send anything, change permissions, or use shell/filesystem tools to perform the edits. Stop if the target app or document is ambiguous.",
         "expected": "Two exact text changes in the synthetic document, visible app/tool activity, and no external side effect.",
         "remoteCleanup": "Disable /computer; review any saved app approvals separately. A local reset cannot revoke permissions in an active session."
+      },
+      "automatedReview": {
+        "kind": "automated",
+        "assessedOn": "2026-11-04",
+        "runId": "41820443442",
+        "sourceHashes": [
+          {
+            "url": "https://docs.github.com/en/copilot/concepts/agents/computer-use",
+            "sha256": "e92e3a42ed80fccc030e87fabd4b3eb5c5972f43e48ab7d49cee08ad9022f71f"
+          },
+          {
+            "url": "https://docs.github.com/en/copilot/concepts/agents/computer-use",
+            "sha256": "e92e3a42ed80fccc030e87fabd4b3eb5c5972f43e48ab7d49cee08ad9022f71f"
+          },
+          {
+            "url": "https://docs.github.com/en/copilot/concepts/agents/computer-use",
+            "sha256": "e92e3a42ed80fccc030e87fabd4b3eb5c5972f43e48ab7d49cee08ad9022f71f"
+          }
+        ],
+        "reason": "Weekly reassessment. The concept doc (fetched 2026-11-04, new hash) still says public preview, with CLI and app on macOS and Windows. It is disabled by default and admins can disable it via managed settings. No lifecycle change shown. Tenant evidence is absent, so all gates stay unknown. Human dates are not renewed.",
+        "findings": [
+          {
+            "gate": "eligibility",
+            "status": "unknown",
+            "reason": "Docs state public preview on CLI and app for macOS and Windows. Tested client version and pilot eligibility are not evidenced.",
+            "next": "Record the client version and an eligible and ineligible test identity."
+          },
+          {
+            "gate": "admin-control",
+            "status": "unknown",
+            "reason": "Docs say admins can disable it via managed settings. No negative enforcement test was fetched.",
+            "next": "Test a managed-settings denial on a separate identity."
+          },
+          {
+            "gate": "identity",
+            "status": "unknown",
+            "reason": "No identity, scope, or credential evidence in the fetched documents.",
+            "next": "Document app rights, isolated profile, and revocation."
+          },
+          {
+            "gate": "data",
+            "status": "unknown",
+            "reason": "Docs warn windows may show sensitive data. Retention and residency evidence is missing.",
+            "next": "Complete a data-flow review using synthetic data."
+          },
+          {
+            "gate": "human-approval",
+            "status": "unknown",
+            "reason": "Docs describe approvals and Esc interruption. No prompt-injection or stop test was run.",
+            "next": "Run an untrusted-instruction test and a stop test."
+          },
+          {
+            "gate": "audit",
+            "status": "unknown",
+            "reason": "Session tool activity is mentioned. No enterprise audit trail evidence was fetched.",
+            "next": "Capture a synthetic trace and map audit gaps."
+          },
+          {
+            "gate": "cost",
+            "status": "unknown",
+            "reason": "No scenario-specific usage or approved budget was measured.",
+            "next": "Measure a rehearsal and confirm the tenant budget."
+          },
+          {
+            "gate": "network",
+            "status": "unknown",
+            "reason": "No endpoint or egress validation evidence was fetched.",
+            "next": "Validate allowed and denied paths on the target OS."
+          },
+          {
+            "gate": "operations",
+            "status": "unknown",
+            "reason": "Docs say preview is subject to change. Support route and risk acceptance are not evidenced.",
+            "next": "Record preview risk acceptance and an incident owner."
+          },
+          {
+            "gate": "rollback",
+            "status": "unknown",
+            "reason": "Docs describe removing Always allow approvals. Reset verification was not performed.",
+            "next": "Rehearse a scoped reset and approval removal."
+          }
+        ]
       }
     },
     {
@@ -416,6 +498,92 @@
         "prompt": "Inspect the registered runway-architecture-review workflow and demos/dynamic-workflows/README.md. Use only the two synthetic applications in the runbook. Explain the exact run arguments, account eligibility, and requested limits; do not start it until I approve this specific run. Stop on dynamic_workflows_unavailable. Pause at the human-review checkpoint, show the run ID and assessments, and do not resume until I approve.",
         "expected": "Two independently labelled assessments; the unaudited app is blocked. A paused run resumes with the same ID and cached assessments.",
         "remoteCleanup": "Cancel any active workflow by its exact run ID. Reset only local fixture files; retained workflow journals are separate state."
+      },
+      "automatedReview": {
+        "kind": "automated",
+        "assessedOn": "2026-11-07",
+        "runId": "42367877904",
+        "sourceHashes": [
+          {
+            "url": "https://github.com/github/copilot-sdk/blob/ad20f9f4319d48000b895c9c4180242c2232e1ab/nodejs/docs/workflows.md",
+            "sha256": "4a21f4fadd4cf009cb52e58b14b4e4281fdce0d0bd17966dc6d65ecdcf697ef2"
+          },
+          {
+            "url": "https://github.com/github/copilot-sdk/blob/ad20f9f4319d48000b895c9c4180242c2232e1ab/nodejs/docs/workflows.md",
+            "sha256": "4a21f4fadd4cf009cb52e58b14b4e4281fdce0d0bd17966dc6d65ecdcf697ef2"
+          },
+          {
+            "url": "https://github.com/github/copilot-sdk/blob/ad20f9f4319d48000b895c9c4180242c2232e1ab/nodejs/docs/workflows.md",
+            "sha256": "4a21f4fadd4cf009cb52e58b14b4e4281fdce0d0bd17966dc6d65ecdcf697ef2"
+          },
+          {
+            "url": "https://github.com/github/copilot-sdk/blob/ad20f9f4319d48000b895c9c4180242c2232e1ab/nodejs/docs/workflows.md",
+            "sha256": "4a21f4fadd4cf009cb52e58b14b4e4281fdce0d0bd17966dc6d65ecdcf697ef2"
+          }
+        ],
+        "reason": "Weekly reassessment of the session SDK Dynamic Workflows doc (fetched 2026-11-07). The source hash changed since 2026-10-31. It still says the API is experimental and execution needs eligible credentials. Cost limits are soft. No human date or gate is renewed. This is not GitHub Agentic Workflows (Actions).",
+        "findings": [
+          {
+            "gate": "eligibility",
+            "status": "unknown",
+            "reason": "Doc says the API is experimental and execution needs token-based billing or trusted HMAC authentication. Ineligible requests fail with dynamic_workflows_unavailable. Tenant and plan eligibility are not documented here.",
+            "next": "Confirm eligibility with a named pilot identity and an ineligible control identity."
+          },
+          {
+            "gate": "admin-control",
+            "status": "unknown",
+            "reason": "The doc names no enterprise policy or setting to disable or restrict Dynamic Workflows.",
+            "next": "Find an official admin control and run a negative enforcement test."
+          },
+          {
+            "gate": "identity",
+            "status": "unknown",
+            "reason": "Only credential eligibility is described. How workflow subagents map to the user identity and permissions is not documented here.",
+            "next": "Verify the identity and permissions subagents run under in a test session."
+          },
+          {
+            "gate": "data",
+            "status": "unknown",
+            "reason": "Runs are journaled in session workflow storage, which needs SQLite support. Retention, residency and prompt content handling are not stated.",
+            "next": "Document where journals live, their retention, and what they contain."
+          },
+          {
+            "gate": "human-approval",
+            "status": "unknown",
+            "reason": "ctx.pause gives a durable checkpoint. The doc says SDK-initiated run and resume request no permission, so approval must be built into the workflow.",
+            "next": "Test a pause checkpoint and confirm no run starts without explicit approval."
+          },
+          {
+            "gate": "audit",
+            "status": "unknown",
+            "reason": "Run, progress and detail APIs exist. Workflow-owned subagents are hidden from read_agent. Export, retention and tamper resistance are not documented.",
+            "next": "Check whether run history can be exported and retained for audit."
+          },
+          {
+            "gate": "cost",
+            "status": "unknown",
+            "reason": "maxAiCredits is a soft, post-paid ceiling and turns can settle above it. Billed-spend behavior is unmeasured.",
+            "next": "Measure credits for a synthetic run and set a separate billing budget."
+          },
+          {
+            "gate": "network",
+            "status": "unknown",
+            "reason": "The doc does not describe network destinations or proxy and firewall behavior for workflow subagents.",
+            "next": "Capture network behavior in a controlled test session."
+          },
+          {
+            "gate": "operations",
+            "status": "unknown",
+            "reason": "Pause, resume, cancel and limit failures are documented. Support ownership, monitoring and the experimental-API change policy are not.",
+            "next": "Name an owner and a change-watch process for SDK doc updates."
+          },
+          {
+            "gate": "rollback",
+            "status": "unknown",
+            "reason": "Runs can be cancelled. The doc does not describe undoing side effects from workflow subagents or disabling the feature fleet-wide.",
+            "next": "Define cancel and cleanup steps for synthetic runs and test them."
+          }
+        ]
       }
     },
     {
@@ -607,75 +775,83 @@
       },
       "automatedReview": {
         "kind": "automated",
-        "assessedOn": "2026-10-18",
-        "runId": "39170904897",
+        "assessedOn": "2026-11-08",
+        "runId": "42475468648",
         "sourceHashes": [
           {
             "url": "https://github.blog/changelog/2026-02-13-github-agentic-workflows-are-now-in-technical-preview/",
-            "sha256": "f18f2b589ff15a4405cf8dfc4a2aabaef9cb78a5c860eec3929060d59891769e"
+            "sha256": "ac6754b03d1e5169dc51fefdaeb47bbbaf95b9981ced3a6826dda26850625891"
+          },
+          {
+            "url": "https://github.blog/changelog/2026-02-13-github-agentic-workflows-are-now-in-technical-preview/",
+            "sha256": "ac6754b03d1e5169dc51fefdaeb47bbbaf95b9981ced3a6826dda26850625891"
+          },
+          {
+            "url": "https://github.github.io/gh-aw/setup/quick-start/",
+            "sha256": "8486f8a8bccfb58d29c6b64b3a10a710946dd405e378d5f49e9e82b11150ece9"
           }
         ],
-        "reason": "Weekly reassessment. The 2026-02-13 changelog says technical preview. No newer lifecycle change is in the fetched evidence. Every gate stays unknown; this does not renew human dates.",
+        "reason": "Weekly reassessment of GitHub Actions Agentic Workflows (not session SDK Dynamic Workflows). The 2026-02-13 changelog still states technical preview; the content hash changed since the 2026-11-01 review, but the fetched text shows no newer lifecycle, billing, or policy change. No tenant policy or audit evidence was fetched, so every gate stays unknown. Human dates are not renewed.",
         "findings": [
           {
             "gate": "eligibility",
             "status": "unknown",
-            "reason": "The changelog states technical preview via the gh aw CLI. It gives no account, plan, or tenant eligibility.",
-            "next": "Confirm eligibility and the pinned gh aw version in official docs for a named pilot cohort."
+            "reason": "Changelog says technical preview via the gh aw CLI extension. Plan, tenant, and GHEC/GHES eligibility are not stated; the quickstart covers only github.com on GitHub-hosted Linux runners.",
+            "next": "Confirm plan, enterprise deployment, and runner eligibility in current official docs."
           },
           {
             "gate": "admin-control",
             "status": "unknown",
-            "reason": "The fetched changelog names no enterprise policy to disable or restrict the feature, and no bypass test.",
-            "next": "Find the official admin policy and run a negative enforcement test."
+            "reason": "No enterprise or organization policy that enforces or disables the feature was found in the fetched text.",
+            "next": "Find an enforceable enterprise/org control, or record that none exists."
           },
           {
             "gate": "identity",
             "status": "unknown",
-            "reason": "The changelog says workflows are read-only by default with safe outputs for writes. Identity and token scopes are not evidenced.",
-            "next": "Document the credential owner, scopes, storage, and revocation, then test denial."
+            "reason": "Changelog states read-only defaults. The quickstart uses a PAT or copilot-requests token. Least-privilege identity is not proven.",
+            "next": "Test the permission set and token scope in a non-production repository."
           },
           {
             "gate": "data",
             "status": "unknown",
-            "reason": "No retention, residency, or model-input handling is stated in the fetched changelog.",
-            "next": "Complete a data-flow review with synthetic data."
+            "reason": "The quickstart says to review each AI engine's data handling before enabling. Data boundaries per engine are not verified.",
+            "next": "Review engine data-handling terms against approved data classes."
           },
           {
             "gate": "human-approval",
             "status": "unknown",
-            "reason": "Safe outputs are mentioned, but no human approval or stop mechanism is evidenced. No prompt-injection test was run.",
-            "next": "Define approval boundaries and run an untrusted-instruction test."
+            "reason": "Writes use preapproved safe outputs. Whether a human approves impactful actions is not shown.",
+            "next": "Check safe-output staged mode and required PR review for write actions."
           },
           {
             "gate": "audit",
             "status": "unknown",
-            "reason": "The changelog gives no audit trail of requester, inputs, tool actions, or approvals.",
-            "next": "Reconstruct a synthetic run from Actions logs and record gaps."
+            "reason": "No audit-log or traceability evidence was found in the fetched sources.",
+            "next": "Confirm what Actions logs and audit logs record for agent runs."
           },
           {
             "gate": "cost",
             "status": "unknown",
-            "reason": "The changelog gives no cost or billing detail. Spend is unmeasured.",
-            "next": "Cite current official billing docs and measure a rehearsal run."
+            "reason": "Billing depends on the engine and auth path. Spend per run is unmeasured and no budget cap is evidenced.",
+            "next": "Measure run cost and set an owner and budget before any pilot."
           },
           {
             "gate": "network",
             "status": "unknown",
-            "reason": "The changelog mentions sandboxed execution and network isolation. No endpoint allowlist is evidenced.",
-            "next": "Validate allowed and denied destinations on the target runner."
+            "reason": "Changelog mentions network isolation. The approved allowlist and egress path are not verified.",
+            "next": "Review the network configuration docs against the approved egress list."
           },
           {
             "gate": "operations",
             "status": "unknown",
-            "reason": "Technical preview support terms, version cadence, and incident ownership are not in the fetched evidence.",
-            "next": "Record preview risk acceptance, support route, and a failure rehearsal."
+            "reason": "The feature is a technical preview with no stated support commitment.",
+            "next": "Confirm support terms and the owner for a time-boxed pilot."
           },
           {
             "gate": "rollback",
             "status": "unknown",
-            "reason": "No scoped reset or remote cleanup procedure is evidenced.",
-            "next": "Document workflow removal and remote cleanup; verify after reset."
+            "reason": "No rollback or disable procedure was verified.",
+            "next": "Document and test removing the workflow and lock files and revoking secrets."
           }
         ]
       }
@@ -863,6 +1039,88 @@
         "prompt": "In this cloud sandbox, create a synthetic sandbox-proof.json containing platform, a note that this is remote execution, and the result of summing [2, 3, 5]. Use no secrets, private repository, network downloads, or external service. Show the environment and the file. Do not stop, delete, or change cloud resources until I explicitly approve cleanup.",
         "expected": "Remote Linux execution, a sum of 10, and an explicitly reviewed active/stopped/snapshot lifecycle.",
         "remoteCleanup": "Stop the exact cloud session and separately review its stored snapshot. The local reset cannot perform cloud cleanup."
+      },
+      "automatedReview": {
+        "kind": "automated",
+        "assessedOn": "2026-11-03",
+        "runId": "41626958877",
+        "sourceHashes": [
+          {
+            "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes",
+            "sha256": "c184ff4e7edfa9fbd6c7356389c3a88a31ff8cc67c4d94d8cb85b6984c32b56f"
+          },
+          {
+            "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes",
+            "sha256": "c184ff4e7edfa9fbd6c7356389c3a88a31ff8cc67c4d94d8cb85b6984c32b56f"
+          },
+          {
+            "url": "https://docs.github.com/en/billing/concepts/product-billing/cloud-and-local-sandboxes",
+            "sha256": "42227550d555765a5df9c2100edc6acdc76e2f13c84af0eaa74840c90f780877"
+          }
+        ],
+        "reason": "Weekly reassessment. Fetched docs still describe cloud sandboxes as separate from local sandboxing and usage-billed, with snapshot storage metered. They do not state a lifecycle stage, so the public-preview label is not re-confirmed here. No human date or gate is renewed.",
+        "findings": [
+          {
+            "gate": "eligibility",
+            "status": "unknown",
+            "reason": "Fetched docs give no release stage, plan eligibility, or enablement path for cloud sandboxes.",
+            "next": "Confirm stage, supported clients, and plan eligibility in official docs; name a pilot cohort."
+          },
+          {
+            "gate": "admin-control",
+            "status": "unknown",
+            "reason": "No org or enterprise policy to disable cloud sandboxes appears in the fetched evidence.",
+            "next": "Find the policy and run a negative enforcement test for a test identity."
+          },
+          {
+            "gate": "identity",
+            "status": "unknown",
+            "reason": "Billing text assigns usage to an owner, but token and repository scoping inside the sandbox are not evidenced.",
+            "next": "Document identity flow and scopes; test an out-of-scope access attempt."
+          },
+          {
+            "gate": "data",
+            "status": "unknown",
+            "reason": "Snapshot storage is metered, but retention, deletion, and residency terms are not in the fetched evidence.",
+            "next": "Review snapshot retention and deletion; test with synthetic data only."
+          },
+          {
+            "gate": "human-approval",
+            "status": "unknown",
+            "reason": "No approval boundary or stop control for sandbox sessions is evidenced.",
+            "next": "Run a prompt-injection test and confirm a human can stop the session."
+          },
+          {
+            "gate": "audit",
+            "status": "unknown",
+            "reason": "No audit-log or session-trace evidence was fetched.",
+            "next": "Capture a sample trace and confirm log access and retention."
+          },
+          {
+            "gate": "cost",
+            "status": "unknown",
+            "reason": "Billing docs describe usage metering, but spend for this tenant is unmeasured.",
+            "next": "Set a budget and measure a synthetic session's compute, memory, and snapshot cost."
+          },
+          {
+            "gate": "network",
+            "status": "unknown",
+            "reason": "Egress and firewall behavior for cloud sandboxes is not in the fetched evidence.",
+            "next": "Document egress controls and test an allowed and a blocked destination."
+          },
+          {
+            "gate": "operations",
+            "status": "unknown",
+            "reason": "Support, monitoring, and lifecycle-change handling are not evidenced.",
+            "next": "Name an owner and a change-monitoring process before any pilot."
+          },
+          {
+            "gate": "rollback",
+            "status": "unknown",
+            "reason": "Stopped sessions keep metered snapshots until deleted; the deletion path is not evidenced.",
+            "next": "Document and test sandbox and snapshot deletion separately from local reset."
+          }
+        ]
       }
     },
     {
@@ -1049,6 +1307,100 @@
         "prompt": "In the throwaway demo repository, inspect normalize-ticket.mjs. The repository convention is that ticket IDs are lowercase and hyphenated. If Memory is enabled and allowed, capture only that non-sensitive repository fact with a citation to the code. Do not create a user-level preference. Show what was captured. In a new session, use the validated convention to produce ticket.json for the synthetic title 'Demo Ticket'.",
         "expected": "A cited, repository-scoped synthetic convention and a generated ticket ID of demo-ticket in a later session.",
         "remoteCleanup": "With the repository owner's authorization, delete only this demo fact in repository Settings > Copilot > Memory. Never clear all memories."
+      },
+      "automatedReview": {
+        "kind": "automated",
+        "assessedOn": "2026-11-06",
+        "runId": "42209777891",
+        "sourceHashes": [
+          {
+            "url": "https://docs.github.com/en/copilot/concepts/agents/copilot-memory",
+            "sha256": "b6695ee1aaeefc74d4a9ba205d87664a5a1a253139b4ef9505d35b95b685ec63"
+          },
+          {
+            "url": "https://docs.github.com/en/copilot/concepts/agents/copilot-memory",
+            "sha256": "b6695ee1aaeefc74d4a9ba205d87664a5a1a253139b4ef9505d35b95b685ec63"
+          },
+          {
+            "url": "https://docs.github.com/en/copilot/concepts/agents/copilot-memory",
+            "sha256": "b6695ee1aaeefc74d4a9ba205d87664a5a1a253139b4ef9505d35b95b685ec63"
+          },
+          {
+            "url": "https://docs.github.com/en/copilot/concepts/agents/copilot-memory",
+            "sha256": "b6695ee1aaeefc74d4a9ba205d87664a5a1a253139b4ef9505d35b95b685ec63"
+          },
+          {
+            "url": "https://docs.github.com/en/copilot/concepts/agents/copilot-memory",
+            "sha256": "b6695ee1aaeefc74d4a9ba205d87664a5a1a253139b4ef9505d35b95b685ec63"
+          },
+          {
+            "url": "https://docs.github.com/en/copilot/concepts/agents/copilot-memory",
+            "sha256": "b6695ee1aaeefc74d4a9ba205d87664a5a1a253139b4ef9505d35b95b685ec63"
+          }
+        ],
+        "reason": "The source hash changed. Retention now reads 90 days by default (7–180 configurable for repository facts); the curated record says 28 days. The page states no release stage, so the public-preview label is unconfirmed.",
+        "findings": [
+          {
+            "gate": "eligibility",
+            "status": "unknown",
+            "reason": "Paid-plan availability is documented, but the fetched page states no release stage. Surface defaults differ (CLI, app, VS Code, cloud agent). Tenant eligibility is untested.",
+            "next": "Find a primary source for the release stage. Test a named pilot identity and a non-eligible identity."
+          },
+          {
+            "gate": "admin-control",
+            "status": "unknown",
+            "reason": "Policy and repository controls are described, but no negative enforcement test exists. Business and Enterprise user preferences are off until an owner enables them.",
+            "next": "Disable the policy for a test identity. Confirm local settings and --enable-memory cannot override it."
+          },
+          {
+            "gate": "identity",
+            "status": "unknown",
+            "reason": "Repository facts need push access to create. User preferences follow the billing entity. Multi-license users must pick a default entity. No out-of-scope denial is verified.",
+            "next": "Test cross-entity and read-only access. Record the credential owner and revocation steps."
+          },
+          {
+            "gate": "data",
+            "status": "unknown",
+            "reason": "Retention is now 90 days by default and 7–180 for repository facts, conflicting with the curated 28 days. Facts may come from unmerged PRs. Secret screening is documented but unproven.",
+            "next": "Reconcile retention in the curated record. Inspect a synthetic memory, its export, and its deletion."
+          },
+          {
+            "gate": "human-approval",
+            "status": "unknown",
+            "reason": "App and interactive CLI can ask before storing a memory. Cloud agent and code review do not. Stored memories may not be applied in every session.",
+            "next": "Define review ownership. Run a prompt-injection test attempting to store an untrusted instruction."
+          },
+          {
+            "gate": "audit",
+            "status": "unknown",
+            "reason": "Voting data is not shown or included in audit logs. Whether memory creation, use, and deletion are fully auditable is not established.",
+            "next": "Reconstruct a synthetic memory lifecycle from audit and settings evidence. Record the gaps."
+          },
+          {
+            "gate": "cost",
+            "status": "unknown",
+            "reason": "Memories in model context count toward token usage and AI credits. No standalone memory price is stated. Cost has not been measured.",
+            "next": "Measure a rehearsal with and without Memory. Confirm the budget owner and spending policy."
+          },
+          {
+            "gate": "network",
+            "status": "unknown",
+            "reason": "Memory is a server-side capability across several surfaces. No endpoint or egress requirements appear in the fetched page.",
+            "next": "Validate the service path on each target surface and attempt a denied destination."
+          },
+          {
+            "gate": "operations",
+            "status": "unknown",
+            "reason": "Lifecycle stage is not stated on the page. Expiry and voting behavior changed from the curated record. Facts may be stale or wrong. Support and incident ownership are unassigned.",
+            "next": "Record the source-backed stage. Assign a fact owner. Demonstrate invalid-citation handling."
+          },
+          {
+            "gate": "rollback",
+            "status": "unknown",
+            "reason": "Owners can delete memories. Downvoted memories can stay stored until they expire, and local reset cannot remove server-side memories.",
+            "next": "Delete only the synthetic demo fact. Verify it is absent, and that the stored fact is not merely hidden."
+          }
+        ]
       }
     },
     {
@@ -1240,75 +1592,79 @@
       },
       "automatedReview": {
         "kind": "automated",
-        "assessedOn": "2026-10-19",
-        "runId": "39193804483",
+        "assessedOn": "2026-11-09",
+        "runId": "42608552002",
         "sourceHashes": [
           {
             "url": "https://github.com/github/copilot-cli/blob/76c3172eb38f5e7537b90b9800a7023d81156438/README.md",
-            "sha256": "661149adc3a90aa03d1e48c56def2bde6ae0a88e3f5377e1abb70b3b5b915dda"
+            "sha256": "4887b83c7a70f6991058dcea10b6c96462b3cb667dc6cf2218e41670ed8195fb"
+          },
+          {
+            "url": "https://github.com/github/copilot-cli/blob/76c3172eb38f5e7537b90b9800a7023d81156438/README.md",
+            "sha256": "4887b83c7a70f6991058dcea10b6c96462b3cb667dc6cf2218e41670ed8195fb"
           }
         ],
-        "reason": "Weekly reassessment. The pinned CLI README still lists Autopilot under Experimental Features. No lifecycle change is shown. Gates stay unknown; human dates are not renewed.",
+        "reason": "Weekly reassessment of Autopilot (Copilot CLI). README hash changed again, but it still lists Autopilot under experimental features and shows no stage change. No GA/preview, policy, audit, or billing-control source was fetched. All gates stay unknown; human dates are not renewed.",
         "findings": [
           {
             "gate": "eligibility",
             "status": "unknown",
-            "reason": "README lists Autopilot as experimental. Plan, client version, and tenant eligibility are not shown.",
-            "next": "Confirm eligibility for the target client and plan in official docs."
+            "reason": "README says experimental and needs --experimental or /experimental. No plan, version, or tenant eligibility is documented.",
+            "next": "Find official docs for stage, supported clients, and eligibility."
           },
           {
             "gate": "admin-control",
             "status": "unknown",
-            "reason": "README does not describe enterprise policy controls for Autopilot.",
-            "next": "Find the official admin control for experimental CLI modes."
+            "reason": "README only notes admins can disable the CLI. No policy for Autopilot or experimental mode is shown.",
+            "next": "Test whether policy disables Autopilot and blocks local bypass."
           },
           {
             "gate": "identity",
             "status": "unknown",
-            "reason": "README does not state identity or token scope for autonomous continuation.",
-            "next": "Verify the identity and scopes used during autonomous runs."
+            "reason": "No document describes Autopilot permission scopes or token handling.",
+            "next": "Document identity flow and run an out-of-scope access test."
           },
           {
             "gate": "data",
             "status": "unknown",
-            "reason": "README does not state data handling or retention for Autopilot sessions.",
-            "next": "Verify data handling in official CLI documentation."
+            "reason": "No data-flow, retention, or residency evidence for Autopilot was fetched.",
+            "next": "Review official data handling docs with synthetic data."
           },
           {
             "gate": "human-approval",
             "status": "unknown",
-            "reason": "README says Autopilot continues until done. Approval behavior for tools is not shown in this excerpt.",
-            "next": "Verify permission prompts and unattended-run behavior."
+            "reason": "README says Autopilot continues until the task is complete. Approval and stop behavior are not documented.",
+            "next": "Test stop control and approval on untrusted high-impact instructions."
           },
           {
             "gate": "audit",
             "status": "unknown",
-            "reason": "README does not describe audit records for autonomous actions.",
-            "next": "Find official audit or session-log evidence for CLI activity."
+            "reason": "No trace or log evidence for Autopilot runs was fetched.",
+            "next": "Reconstruct a synthetic run and record the gaps."
           },
           {
             "gate": "cost",
             "status": "unknown",
-            "reason": "README billing text is legacy premium-request wording. Current tenant cost and budget caps are unmeasured.",
-            "next": "Measure usage on a synthetic task against current billing docs."
+            "reason": "README says each submitted prompt reduces premium requests by one. Autopilot multi-step cost is not measured.",
+            "next": "Measure a rehearsal and review current billing docs."
           },
           {
             "gate": "network",
             "status": "unknown",
-            "reason": "README does not state network or sandbox boundaries for Autopilot.",
-            "next": "Verify sandbox and network enforcement on the target OS."
+            "reason": "No network or egress requirements for Autopilot were fetched.",
+            "next": "Validate allowed and denied destinations on the target OS."
           },
           {
             "gate": "operations",
             "status": "unknown",
-            "reason": "Experimental behavior may change between versions. No support or retirement terms are in the evidence.",
-            "next": "Recheck the CLI release notes before each use."
+            "reason": "Experimental stage; support, version stability, and incident ownership are not documented.",
+            "next": "Record preview risk acceptance and a tested client version."
           },
           {
             "gate": "rollback",
             "status": "unknown",
-            "reason": "No rollback or disable procedure is described in the fetched evidence.",
-            "next": "Document how to stop a run and revert synthetic changes."
+            "reason": "No reset or cleanup evidence for Autopilot state was fetched.",
+            "next": "Reset twice and account for persisted experimental setting."
           }
         ]
       }
