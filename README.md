@@ -188,6 +188,8 @@ Slide generation normalizes ZIP and core-property timestamps to a fixed packagin
 
 For continuous Flight deck updates, follow [feature automation](docs/feature-automation.md). Research, generation, and publication have separate opt-ins. Complete machine-assessed kits can publish with **Hold for evidence**, but never claim human verification or live validation. Unsupported demos and incomplete evidence output stay pending; no agent can change executable infrastructure or readiness policy.
 
+For automatic publication, [configure the release GitHub App](docs/feature-automation.md#configure-the-release-app). Its short-lived installation identity creates the release PR and merges only exact validated content; it is separate from Scout inference authentication and local SSH credentials. Main-push Pages then deploys with its own permissions. Required human approvals still apply. Use the [first-release checklist](docs/feature-automation.md#verify-the-first-automatic-release) and [troubleshooting table](docs/feature-automation.md#find-the-blocked-stage) to confirm each handoff.
+
 ## Repository map
 
 | Path | Source of truth / purpose |

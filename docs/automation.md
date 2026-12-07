@@ -40,6 +40,16 @@ The scout writes structured, concise **research proposals only**. It cannot modi
 
 Machine-generated features remain explicitly unverified and on Hold. Automated reassessment never renews human verification dates or promotes readiness. Complete documentation may publish with unknown findings; unsupported or unsafe kits stay pending. No live demos are run automatically.
 
+## Automatic publication identity
+
+Supported content can move from Scout research to a release PR, checked merge, and Pages deployment without a per-feature manual merge. This requires all three enablement switches, approved policy/budget values, a repository-scoped release GitHub App, and strict branch protection. Required human approvals still stop unattended merging.
+
+The release App is separate from the Scout's Copilot inference credential and from an operator's local Git/SSH account. Trusted publish and merge jobs sign an App JWT, exchange it for a repository-restricted installation token, perform only the validated release operation, and attempt token revocation. The generation job never receives release credentials. Pages uses its own job permissions and deployment OIDC.
+
+The App's API actor, the workflow dispatching user, and commit author/co-author metadata are distinct. A `Co-authored-by` trailer does not authenticate or approve a release.
+
+See [release App setup](feature-automation.md#configure-the-release-app), [identity boundaries](feature-automation.md#which-identity-does-what), [first-release verification](feature-automation.md#verify-the-first-automatic-release), and [stage-by-stage troubleshooting](feature-automation.md#find-the-blocked-stage).
+
 ## Validation and updates
 
 ```powershell

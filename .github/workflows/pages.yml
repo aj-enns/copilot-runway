@@ -3,8 +3,6 @@ name: Publish Runway Pages
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "47 9 * * *"
   workflow_dispatch:
 
 permissions:

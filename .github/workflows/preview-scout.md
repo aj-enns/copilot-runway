@@ -2,8 +2,6 @@
 name: Runway preview scout
 description: Research major official Copilot signals and propose structured, unverified feature kits for trusted validation.
 on:
-  schedule:
-    - cron: "21 11 * * *"
   workflow_dispatch:
 if: vars.RUNWAY_AGENTIC_ENABLED == 'true'
 permissions:

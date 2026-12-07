@@ -2,6 +2,8 @@
 
 Runway can prepare and release complete synthetic feature kits without per-feature manual implementation. Automation is **disabled by default** until the operator configures approved limits, inference authentication, a release App, and branch protection.
 
+**Fully automated means supported content can move from research to deployment without a per-feature manual merge.** It does not mean unattended tenant changes, live demos, readiness approval, or bypassing required reviews. If repository or organization policy requires a human decision, the pipeline stops for it.
+
 ## What runs
 
 1. **Research:** the daily scout fetches allowlisted official sources, selects new signals and existing features due for weekly reassessment, and writes one structured proposal PR.
@@ -49,6 +51,73 @@ Approve a real provider/account billing budget before enabling. Runtime, turn, a
 Install the App only on this repository. It needs Contents and Pull requests write, Actions and Checks read, and Administration read to inspect branch protection. It must **not** bypass branch rules or grant administration write. Configure strict, up-to-date required status checks for `quality` and `workflow-source` on `main`; the release job refuses to merge without them. If organization policy requires human approval, automation stops rather than bypassing it.
 
 App-created PRs trigger normal CI; App-created merges trigger Pages. No token needs to be copied into URLs, Git config, prompts, artifacts, or history.
+
+### Configure the release App
+
+An authorized repository/account administrator completes this setup once:
+
+1. Open the owning account's **Settings → Developer settings → GitHub Apps → New GitHub App**. Choose a unique release-specific name and use the public repository URL as its homepage. This Actions-driven integration does not need user OAuth authorization or webhook delivery; leave user authorization options unused and deactivate webhooks.
+2. Grant only these **repository permissions**:
+
+   | Permission | Access | Used for |
+   | --- | --- | --- |
+   | Contents | Read and write | Create content commits/branches and merge the validated release |
+   | Pull requests | Read and write | Create and inspect release PRs |
+   | Actions | Read-only | Validate run lineage and read artifacts |
+   | Checks | Read-only | Verify exact-head CI results |
+   | Administration | Read-only | Inspect required branch protection; never modify it |
+
+   GitHub includes Metadata read access. No organization-wide permissions or webhook subscriptions are needed for this release path. Do not grant Administration write or add the App to a branch/ruleset bypass list.
+3. Register the App, record its numeric **App ID** (not its client ID), and generate a private key. Store the downloaded PEM securely outside the repository and shared folders.
+4. Use **Install App**, select the intended account, and choose **Only select repositories → copilot-runway**. Open that installation's configuration page and record its numeric installation ID from the URL, for example `/settings/installations/INSTALLATION_ID`. The App ID and installation ID are different identifiers.
+5. In the repository's **Settings → Secrets and variables → Actions**, set `RUNWAY_APP_ID` and `RUNWAY_APP_INSTALLATION_ID` as repository variables. Add the entire PEM as the repository secret `RUNWAY_APP_PRIVATE_KEY`. Use the secure UI or approved secret tooling; never paste the key into a command, chat, Git URL, or documentation.
+6. Configure strict, up-to-date required checks `quality` and `workflow-source` on `main`. The current release code inspects the branch-protection API; a ruleset-only configuration is not assumed to satisfy that check. Retain any required human approvals and accept that they prevent unattended merging.
+7. Configure the separate Scout inference credential and approved policy/budget values above. Enable `RUNWAY_AGENTIC_ENABLED` and `RUNWAY_AUTOMATION_ENABLED` for research and generation. Enable `RUNWAY_AUTOPUBLISH_ENABLED` and the policy's `publicationEnabled` only when automatic release is approved.
+
+These instructions describe repository configuration, not a claim that any particular installation is enabled. Check the actual repository variables, secrets, App installation, and branch policy.
+
+### Which identity does what?
+
+| Stage | Identity / credential | Boundary |
+| --- | --- | --- |
+| Scout reasoning | Approved `COPILOT_GITHUB_TOKEN` inference credential | Not the release App; cannot authorize release writes |
+| Scout draft proposal | Agentic Workflow safe-output job using its scoped Actions identity | Research JSON only; not a content release or merge |
+| Producer generation and lineage reads | Scoped job `GITHUB_TOKEN` where needed | No release private key or App installation token in the generation job |
+| Release PR creation | Release App installation token | Repository-scoped content and PR writes |
+| Exact validated merge | A separately minted release App installation token | Branch rules and exact-head checks still apply |
+| Pages build/deployment | Pages workflow job tokens and deployment OIDC | Separate permissions; the release token does not deploy the site |
+
+The release App authenticates **as its installation**, not as the operator's interactive GitHub account or local SSH identity. Account refreshes and SSH configuration are not part of this Actions identity flow.
+
+The publish and merge jobs each perform this credential lifecycle:
+
+1. Read the App ID, installation ID, and private key only in the trusted token-minting step.
+2. Sign a short-lived App JWT with the private key. The current code sets its expiry five minutes ahead.
+3. Exchange that JWT for an installation access token, explicitly restricted to this repository and the permissions above. A JWT authenticates the App to request a token; it is not itself the credential used for content writes.
+4. Mask the installation token and pass it through a job step output to the release operation as `GH_TOKEN`. It is not stored in Git configuration, release artifacts, or site data.
+5. Attempt token revocation in an `always()` cleanup step. Cancellation or runner loss can prevent cleanup; expiry remains a backstop, not a substitute for incident containment. A later release job mints its own token rather than reusing an artifact-carried credential.
+
+### Audit attribution
+
+Check the release PR's App/bot actor and merge event, then follow its research/producer run links, exact commit SHA, and attestation. The human who dispatched a workflow, the App performing an API operation, and Git commit metadata are separate attribution surfaces.
+
+The generated commit message includes a `Co-authored-by: Copilot` trailer. That trailer is credit metadata, **not** the authenticated release identity, a signature, approval, or proof of human verification. Do not use a displayed author name alone to establish release provenance.
+
+### Verify the first automatic release
+
+1. Manually run **Runway preview scout** on `main`. Confirm successful research and inspect the structured proposal. A missing proposal for a nonempty queue is incomplete research.
+2. Check **Runway feature producer → generate**. Confirm grounded data validation, tests, artifacts, and slide verification passed. An empty queue legitimately needs no release; do not fabricate a feature to test publication.
+3. For publishable output, confirm the producer's **publish** job creates a separate `[Runway Release]` PR through the installed App and uploads `runway-release-attestation`. The Scout draft PR is not this release PR.
+4. Confirm `quality` and `workflow-source` pass for the release PR's exact head. Inspect **Runway automatic release** for the validated merge and token cleanup.
+5. Confirm the resulting main-push **Publish Runway Pages** build and deployment succeed. Reload the Flight deck and check its build time and Scout snapshot. A merged PR or successful Scout alone does not prove publication.
+
+### Official identity references
+
+Checked **2026-10-19** for this setup guidance; these checks do not renew feature evidence dates:
+
+- [Registering a GitHub App](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app)
+- [Generating an installation access token](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app)
+- [Triggering workflows from workflows](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
 
 ## Structured research output
 
@@ -141,5 +210,20 @@ npm run workflow:compile
 Preparation is a live source fetch and requires configured inference limits; unit/integration tests use synthetic sources instead. Generation uses trusted base-branch scripts only. Model content cannot modify workflows, dependencies, instructions, scripts, gates, policy, or credentials.
 
 If the main branch advances during generation/release, regenerate against its new head. Never force-push stale content. Inspect **Runway feature producer**, **Runway automatic release**, and **Publish Runway Pages** separately: research completion, PR creation, merge, and successful deployment are different outcomes.
+
+### Find the blocked stage
+
+| Symptom | Check | Next action |
+| --- | --- | --- |
+| Scout or producer skipped | Enablement variables, approved policy, source branch/repository, upstream run result | Correct the prerequisite; rerun Scout on current `main` when new research is needed |
+| Successful Scout, no release | Queue, proposal decisions, producer `generate`/`publish`, publication flag | Distinguish empty queue from failed/missing output; inspect pending decisions and generation failures |
+| Scout draft PR CI needs approval | Safe-output identity and repository Actions policy | Follow required approval policy; do not confuse draft-proposal checks with App-created release-PR checks |
+| App token mint fails | Numeric App/installation IDs, PEM secret, installation repository access and granted permissions | Correct secure configuration; accept permission changes if GitHub requires it; never print credentials |
+| Release PR exists but CI does not run | PR actor, Actions policy, workflow triggers and checks | Verify it was created using the release App token; do not replace it with a broad personal token or bypass checks |
+| Merge blocked | Exact-head checks, strict branch protection, required reviews, attestation and file hashes | Satisfy legitimate controls; investigate changed content; never force a merge |
+| Main advanced or release base changed | Research base SHA versus current `main` | Rerun research/generation against the current head; do not force-push stale content |
+| Automatic release skipped after ordinary PR CI | Whether the PR is an attested `runway/automated-*` release | No release action is expected for unrelated PRs |
+| Merge succeeded, site unchanged | Separate Pages build/deploy result and deployed build timestamp | Fix the failing Pages stage; a manual Pages run refreshes the snapshot but does not publish unmerged Scout findings |
+| Token cleanup failed | Exact job's revoke step and App installation | Treat the token as potentially active; contain access through approved App/key controls and investigate before resuming |
 
 To stop new inference, disable `RUNWAY_AGENTIC_ENABLED`. To stop generation, disable `RUNWAY_AUTOMATION_ENABLED`. To stop publication, disable `RUNWAY_AUTOPUBLISH_ENABLED` and the policy publication flag. Already active jobs may need cancellation by exact run ID. Revoke the App installation token or disable the App if emergency credential containment is required. Do not delete session stores or unrelated resources.
